@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "comfyui-jiligulu-gpt-image"
+name = "jiligulu-gpt-image"
 version = "0.1.0"
-description = "JILIGULU GPT-Image nodes for ComfyUI."
+description = "Use JILIGULU GPT-Image inside ComfyUI."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
@@ -13,8 +13,10 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image.git"
+Documentation = "https://github.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image#readme"
+Issues = "https://github.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image/issues"
 
 [tool.comfy]
-PublisherId = "replace-with-your-publisher-id"
+PublisherId = "xyqc-lh"
 DisplayName = "JILIGULU GPT-Image"
-Icon = "https://raw.githubusercontent.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image/main/assets/icon.png"
+Icon = "https://raw.githubusercontent.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image/main/assets/icon.svg"
