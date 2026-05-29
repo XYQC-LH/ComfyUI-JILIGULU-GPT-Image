@@ -1,6 +1,6 @@
 # Examples
 
-这个目录用于放 `ComfyUI-JILIGULU-GPT-Image` 的示例工作流和对应截图。
+这个目录用于放 `ComfyUI-JILIGULU-GPT-Image` 的示例工作流和对应截图，也就是叽里咕噜 GPT-Image 插件的案例文件。
 
 ## 目录结构
 
@@ -9,7 +9,7 @@
 - `text-to-image/preview.png`
   对应工作流截图，便于在 GitHub 页面直接预览。
 - `multi-reference/workflow.json`
-  一个多参考图案例，演示把多张 `LoadImage` 输入接到 `JILIGULU GPT-Image-2` 节点。
+  一个多参考图案例，演示把多张 `LoadImage` 输入接到 `JILIGULU GPT-Image-2` 节点，也就是叽里咕噜的出图节点。
 - `multi-reference/preview.png`
   对应工作流截图。
 

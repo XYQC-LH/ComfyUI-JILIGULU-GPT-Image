@@ -1,73 +1,112 @@
 # ComfyUI JILIGULU GPT-Image
 
-这个自定义插件用于承载 JILIGULU 的 GPT-Image 系列节点，当前默认提供 `gpt-image-2` 节点，不和现有 `banana` 节点混在一起。
+简体中文 | [English](README.en.md)
 
-## 节点
+`ComfyUI-JILIGULU-GPT-Image` 是一个把叽里咕噜聚合的 `GPT-Image` 能力接入到 ComfyUI 的自定义插件。
 
-- 插件名：`ComfyUI-JILIGULU-GPT-Image`
-- 显示名：`JILIGULU GPT-Image-2`
-- 分类：`JILIGULU`
+一个 API Key，就可以在 ComfyUI 里调用叽里咕噜背后的模型能力。装好以后，你可以直接使用 `JILIGULU GPT-Image-2` 节点完成：
 
-## 鉴权
+- 文生图
+- 多参考图生成
+- 按比例和档位直接出图
 
-节点现在支持两种方式传 key：
+## 安装
 
-1. 直接在节点的 `api_key` 输入里填写
-2. 不填 `api_key` 时，回退到环境变量 `JILIGULU_API_KEY`
+进入 ComfyUI 的 `custom_nodes` 目录：
 
-说明：
+```bash
+cd ComfyUI/custom_nodes
+```
 
-- `api_key` 和 `JILIGULU_API_KEY` 至少要有一个
-- `JILIGULU_BASE_URL` 默认 `https://jiligulu.art`
-- `JILIGULU_TENANT_ID` 按需传
+克隆本插件：
 
-如果你仍然想用环境变量，可以在启动 ComfyUI 前设置：
+```bash
+git clone https://github.com/XYQC-LH/ComfyUI-JILIGULU-GPT-Image.git
+```
+
+然后重启 ComfyUI。
+
+## 叽里咕噜是什么
+
+叽里咕噜不是单一模型站点，而是一个面向开发者和创作者的 AI 模型聚合与供应能力平台。
+
+你可以把它理解成一层统一的模型基础设施：
+
+- 向上提供统一的调用入口，让不同模型能力可以用一致的方式接入
+- 向下对接不同供应商和模型源，负责做实际的能力调度与承载
+- 在中间层处理模型差异、参数兼容、供应商切换和结果交付
+
+对于使用者来说，价值就在于简单。
+
+你不需要自己分别研究不同模型源的接口差异，也不需要手动处理比例支持、尺寸换算、源头切换、结果下载这些琐碎问题。只要拿一个 API Key，就可以通过统一入口去使用背后的模型能力。
+
+这个插件接入的就是叽里咕噜提供的 `GPT-Image` 能力。在 ComfyUI 里，你只需要填写提示词、参考图、分辨率档位和比例，剩下的模型路由、供应商命中和结果返回，都交给叽里咕噜后端处理。
+
+## 怎么开始使用
+
+流程很简单：
+
+1. 在叽里咕噜平台注册并登录账号
+2. 打开 Agent Key 页面：
+   [https://jiligulu.art/account?tab=agent-keys](https://jiligulu.art/account?tab=agent-keys)
+3. 在页面里创建一个新的 Agent Key
+4. 复制生成好的 Key
+5. 回到 ComfyUI，在 `JILIGULU GPT-Image-2` 节点里填入 `api_key`
+6. 输入提示词或接入参考图，直接运行
+
+如果你是第一次使用，可以按这个顺序操作：
+
+- 先导入 `examples/text-to-image/workflow.json`
+- 在节点里填入你的 `api_key`
+- 保持默认参数，先跑一次最小案例
+- 跑通以后，再尝试多参考图工作流
+
+如果你不想每次都填写，也可以在启动 ComfyUI 前设置环境变量：
 
 ```powershell
 $env:JILIGULU_API_KEY = "your-api-key"
-$env:JILIGULU_BASE_URL = "https://jiligulu.art"
-$env:JILIGULU_TENANT_ID = "optional-tenant-id"
 ```
 
-## 参数
+默认基础地址是：
 
-- 左侧支持 `image` 到 `image_16`，最多 `16` 张输入图
-- `model` 会显示为固定单选项 `gpt-image-2`，用于明确当前节点绑定的模型，但不允许切到其他模型
-- `url` 会显示当前节点实际使用的基础地址，默认来自 `JILIGULU_BASE_URL` 或内置默认值，仅展示不可修改
-- 如果接了图片，节点会先自动上传到 `assets/upload`，再把返回的 URL 数组写进 `user_inputs["urls"]`
-- `resolution` 使用档位输入：`1K / 2K / 4K`
-- `aspect_ratio` 使用固定比例选项，例如 `1:1`、`16:9`、`9:16`
-- 节点只传“用户意图参数”，即提示词、输入图、分辨率档位和比例
-- 普通源 / VIP 源切换，以及最终像素尺寸换算，统一交给后端自动命中
-- `1K` 表示“优先最低可用档”，不表示强制走普通源
-- 任务轮询已在代码里固定为：最长等待 `15` 分钟、每 `5` 秒轮询一次，节点面板不再展示这两个技术参数
+```text
+https://jiligulu.art
+```
 
-## 请求链路
+## 示例截图
 
-节点内部调用顺序：
+### 纯文生图
 
-1. `GET /api/v1/models/{model_id}/config`
-2. `POST /api/v1/models/{model_id}/run`
-3. `GET /api/v1/tasks/{task_id}?include_media_urls=true`
-4. 下载结果图并转换为 ComfyUI `IMAGE`
+![Text to image workflow](examples/text-to-image/preview.png)
 
-## 输出
+### 多参考图
 
-节点返回：
+![Multi reference workflow](examples/multi-reference/preview.png)
 
-1. `image`
+## 节点说明
+
+当前插件默认提供节点：
+
+- `JILIGULU GPT-Image-2`
+
+支持内容：
+
+- 最多 `16` 张参考图输入
+- `1K / 2K / 4K` 档位
+- 常用比例选择
+
+你在前端只需要关注：
+
+- `prompt`
+- 输入图片数量
+- `resolution`
+- `aspect_ratio`
+
+具体走哪个后端源、最终命中什么尺寸，都会由叽里咕噜自动处理。
 
 ## 示例
 
-- 示例目录：`examples/`
 - 纯文生图：`examples/text-to-image/workflow.json`
-- 纯文生图截图：`examples/text-to-image/preview.png`
-- 多参考图生成：`examples/multi-reference/workflow.json`
-- 多参考图截图：`examples/multi-reference/preview.png`
+- 多参考图：`examples/multi-reference/workflow.json`
 
-补充说明：
-
-- `text-to-image` 是最小可运行案例，直接展示节点基础参数
-- `multi-reference` 展示 4 张参考图接入 `JILIGULU GPT-Image-2` 的用法
-- `multi-reference` 里的 `LoadImage` 节点绑定的是整理案例时本地文件名，导入到你的环境后，建议手动重新选择参考图
-- 更详细的案例说明见 `examples/README.md`
+如果你只是第一次测试，建议先从 `examples/text-to-image/workflow.json` 开始。
